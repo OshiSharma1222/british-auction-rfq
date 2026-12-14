@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router';
 import { api, type RfqSummary } from '../api';
 import { Countdown } from '../components/Countdown';
+import { LiveDot } from '../components/LiveDot';
 import { StatusBadge } from '../components/StatusBadge';
 import { fmtDateTime, fmtMoney } from '../format';
 import { useLiveData } from '../live';
@@ -113,12 +114,4 @@ function CloseNote({ rfq }: { rfq: RfqSummary }) {
     );
   }
   return extended ? <div className="small muted">{extended}</div> : null;
-}
-
-export function LiveDot({ connected }: { connected: boolean }) {
-  return (
-    <span className={`live ${connected ? 'live-on' : ''}`} title={connected ? 'Live updates on' : 'Reconnecting…'}>
-      {connected ? 'Live' : 'Offline'}
-    </span>
-  );
 }
