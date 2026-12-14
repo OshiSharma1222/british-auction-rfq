@@ -57,3 +57,46 @@ a {
   margin: 0 auto;
   padding: 1.5rem;
 }
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-active {
+  color: var(--good);
+  background: var(--good-bg);
+}
+
+.badge-scheduled {
+  color: var(--idle);
+  background: var(--idle-bg);
+}
+
+.badge-closed {
+  color: var(--idle);
+  background: var(--idle-bg);
+}
+
+.badge-force_closed {
+  color: var(--bad);
+  background: var(--bad-bg);
+}
+
+.countdown {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.countdown-urgent {
+  color: var(--bad);
+}
+
+.countdown-done {
+  color: var(--muted);
+  font-weight: 400;
+}
