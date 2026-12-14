@@ -1,4 +1,5 @@
 import { Link, Route, Routes } from 'react-router';
+import { AuctionList } from './pages/AuctionList';
 
 export function App() {
   return (
@@ -10,7 +11,7 @@ export function App() {
       </header>
       <main className="page">
         <Routes>
-          <Route path="/" element={<p>Auctions will be listed here.</p>} />
+          <Route path="/" element={<AuctionList />} />
           <Route path="*" element={<p>Page not found.</p>} />
         </Routes>
       </main>
