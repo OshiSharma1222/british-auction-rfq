@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { Link, useParams } from 'react-router';
 import { api, type AuctionEvent, type Bid, type RankedBid, type Rfq } from '../api';
+import { BidForm } from '../components/BidForm';
 import { Countdown } from '../components/Countdown';
 import { LiveDot } from '../components/LiveDot';
 import { StatusBadge } from '../components/StatusBadge';
@@ -10,7 +11,7 @@ import { useLiveData } from '../live';
 export function AuctionDetails() {
   const id = Number(useParams().id);
   const load = useCallback(() => api.getRfq(id), [id]);
-  const { data, error, connected } = useLiveData(load, {
+  const { data, error, connected, setData } = useLiveData(load, {
     matches: (changed) => changed === id,
     deadlines: (d) => [d.rfq.bidStartAt, d.rfq.currentCloseAt],
   });
@@ -46,6 +47,7 @@ export function AuctionDetails() {
 
       <div className="details-grid">
         <div className="details-main">
+          {rfq.status === 'ACTIVE' && <BidForm key={rfq.id} details={data} onSubmitted={setData} />}
           <section className="card table-wrap">
             <h2 className="card-title">Supplier ranking</h2>
             <RankingTable ranking={ranking} />
