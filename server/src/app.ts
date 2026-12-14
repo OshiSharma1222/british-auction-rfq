@@ -1,5 +1,6 @@
 import express, { type ErrorRequestHandler } from 'express';
 import type { Db } from './db.js';
+import { submitBid } from './bids.js';
 import { HttpError } from './errors.js';
 import { createRfq, getRfqDetails, listRfqs, parseId } from './rfqs.js';
 
@@ -26,6 +27,10 @@ export function createApp({ db, now = Date.now }: AppDeps) {
 
   app.get('/api/rfqs/:id', (req, res) => {
     res.json(getRfqDetails(db, parseId(req.params.id), now()));
+  });
+
+  app.post('/api/rfqs/:id/bids', (req, res) => {
+    res.status(201).json(submitBid(db, parseId(req.params.id), req.body, now()));
   });
 
   app.use('/api', (_req, res) => {
