@@ -1,12 +1,50 @@
-import express from 'express';
+import express, { type ErrorRequestHandler } from 'express';
+import type { Db } from './db.js';
+import { HttpError } from './errors.js';
+import { createRfq, getRfqDetails, listRfqs, parseId } from './rfqs.js';
 
-export function createApp() {
+export interface AppDeps {
+  db: Db;
+  now?: () => number;
+}
+
+export function createApp({ db, now = Date.now }: AppDeps) {
   const app = express();
   app.use(express.json());
 
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, serverTime: Date.now() });
+    res.json({ ok: true, serverTime: new Date(now()).toISOString() });
   });
+
+  app.get('/api/rfqs', (_req, res) => {
+    res.json(listRfqs(db, now()));
+  });
+
+  app.post('/api/rfqs', (req, res) => {
+    res.status(201).json(createRfq(db, req.body, now()));
+  });
+
+  app.get('/api/rfqs/:id', (req, res) => {
+    res.json(getRfqDetails(db, parseId(req.params.id), now()));
+  });
+
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'Not found' });
+  });
+
+  const onError: ErrorRequestHandler = (err, _req, res, _next) => {
+    if (err instanceof HttpError) {
+      res.status(err.status).json({ error: err.message, fields: err.fields });
+      return;
+    }
+    if (err?.type === 'entity.parse.failed') {
+      res.status(400).json({ error: 'The request body is not valid JSON' });
+      return;
+    }
+    console.error(err);
+    res.status(500).json({ error: 'Something went wrong on the server' });
+  };
+  app.use(onError);
 
   return app;
 }
