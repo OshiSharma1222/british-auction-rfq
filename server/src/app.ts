@@ -2,14 +2,16 @@ import express, { type ErrorRequestHandler } from 'express';
 import type { Db } from './db.js';
 import { submitBid } from './bids.js';
 import { HttpError } from './errors.js';
+import { RfqEvents } from './events.js';
 import { createRfq, getRfqDetails, listRfqs, parseId } from './rfqs.js';
 
 export interface AppDeps {
   db: Db;
   now?: () => number;
+  events?: RfqEvents;
 }
 
-export function createApp({ db, now = Date.now }: AppDeps) {
+export function createApp({ db, now = Date.now, events = new RfqEvents() }: AppDeps) {
   const app = express();
   app.use(express.json());
 
@@ -22,7 +24,9 @@ export function createApp({ db, now = Date.now }: AppDeps) {
   });
 
   app.post('/api/rfqs', (req, res) => {
-    res.status(201).json(createRfq(db, req.body, now()));
+    const created = createRfq(db, req.body, now());
+    events.changed(created.rfq.id);
+    res.status(201).json(created);
   });
 
   app.get('/api/rfqs/:id', (req, res) => {
@@ -30,8 +34,12 @@ export function createApp({ db, now = Date.now }: AppDeps) {
   });
 
   app.post('/api/rfqs/:id/bids', (req, res) => {
-    res.status(201).json(submitBid(db, parseId(req.params.id), req.body, now()));
+    const result = submitBid(db, parseId(req.params.id), req.body, now());
+    events.changed(result.rfq.id);
+    res.status(201).json(result);
   });
+
+  app.get('/api/stream', events.stream);
 
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'Not found' });
