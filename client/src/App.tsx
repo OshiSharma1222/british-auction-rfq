@@ -1,5 +1,6 @@
 import { Link, Route, Routes } from 'react-router';
 import { AuctionList } from './pages/AuctionList';
+import { CreateRfq } from './pages/CreateRfq';
 
 export function App() {
   return (
@@ -12,6 +13,7 @@ export function App() {
       <main className="page">
         <Routes>
           <Route path="/" element={<AuctionList />} />
+          <Route path="/rfqs/new" element={<CreateRfq />} />
           <Route path="*" element={<p>Page not found.</p>} />
         </Routes>
       </main>
