@@ -53,6 +53,8 @@ erDiagram
     }
 ```
 
+As an image: [diagrams/er-diagram.png](diagrams/er-diagram.png).
+
 ## rfqs
 
 One row per RFQ, with its auction configuration. The configuration is one-to-one with the RFQ and never shared, so it sits in the same row rather than in a table of its own.

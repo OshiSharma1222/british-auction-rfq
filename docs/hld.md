@@ -36,6 +36,8 @@ flowchart LR
     S -. server-sent events .-> D
 ```
 
+The same diagram as an image: [diagrams/architecture.png](diagrams/architecture.png).
+
 - **Client.** Three pages. It refetches a page when the stream says that RFQ changed, and counts down to the close time using the server's clock (each response carries `serverTime`, so a wrong clock on the laptop doesn't move the deadline).
 - **REST routes.** Thin. They parse input and hand it to the auction service.
 - **Auction service.** All the rules live here: validation, ranking, the extension decision and the forced close cap. The ranking and extension logic is a set of pure functions with unit tests.
@@ -64,6 +66,8 @@ sequenceDiagram
     API-->>S: 201 with the bid and any extension
     API--)API: publish rfq changed
 ```
+
+As an image: [diagrams/bid-sequence.png](diagrams/bid-sequence.png).
 
 Holding a write lock for the whole decision means two bids landing at the same moment are applied one after the other, each against the ranking the other left behind.
 
