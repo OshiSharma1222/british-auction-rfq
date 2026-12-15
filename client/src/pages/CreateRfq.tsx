@@ -18,7 +18,8 @@ function toLocalDate(ms: number) {
 }
 
 function initialForm() {
-  const start = Math.ceil(serverNow() / MIN) * MIN;
+  // Start now (to the minute), so a new RFQ opens straight away
+  const start = Math.floor(serverNow() / MIN) * MIN;
   return {
     reference: '',
     name: '',
