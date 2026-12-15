@@ -6,6 +6,16 @@ A simplified RFQ system with British Auction bidding. Carriers quote in the open
 - [Schema](docs/schema.md), with the ER diagram ([schema.sql](server/db/schema.sql))
 - Backend in [server](server), frontend in [client](client)
 
+## Screenshots
+
+| Auction list | Create RFQ |
+|---|---|
+| ![Auction list](docs/screenshots/auction-list.png) | ![Create RFQ](docs/screenshots/create-rfq.png) |
+
+| A bid in the last 3 minutes extends the close | Force closed after two extensions |
+|---|---|
+| ![Auction details after an extension](docs/screenshots/auction-details-extended.png) | ![Force closed auction](docs/screenshots/auction-force-closed.png) |
+
 ## Run it
 
 Needs Node 22.13 or later (the server uses the built-in `node:sqlite`, so there is nothing native to compile).
