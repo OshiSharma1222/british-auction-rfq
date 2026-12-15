@@ -20,30 +20,27 @@ A simplified RFQ system with British Auction bidding. Carriers quote in the open
 
 Needs Node 22.13 or later (the server uses the built-in `node:sqlite`, so there is nothing native to compile).
 
-```bash
-# terminal 1
-cd server
-npm install
-npm run seed      # optional: five demo auctions, one in each state
-npm run dev       # API on http://localhost:4000
+From the repo root:
 
-# terminal 2
-cd client
-npm install
-npm run dev       # app on http://127.0.0.1:5173
+```bash
+npm run setup     # installs the root, server and client
+npm run seed      # optional: five demo auctions, one in each state
+npm run dev       # API on http://localhost:4000, app on http://127.0.0.1:5173
 ```
+
+Or run each half in its own terminal with `npm install` and `npm run dev` inside `server` and `client`.
 
 The seed's RFQ-2401 closes four minutes after seeding, with a 3-minute trigger window. Open it, submit a quote in the last three minutes and watch the close time move and the log explain why. Open the same page in a second window to see it update live.
 
 ## Tests
 
 ```bash
-cd server
-npm test          # 41 tests: auction rules, the API and the SSE stream
-npm run typecheck
+npm test          # 41 server tests: auction rules, the API and the SSE stream
+npm run typecheck # server and client
+npm run build     # client production build
 ```
 
-The API tests run against an in-memory database with a clock the test moves by hand, so they walk through windows, extensions and forced closes without waiting.
+GitHub Actions runs the same on every push. The API tests run against an in-memory database with a clock the test moves by hand, so they walk through windows, extensions and forced closes without waiting.
 
 ## What it does
 
