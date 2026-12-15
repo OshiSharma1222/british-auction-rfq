@@ -138,4 +138,5 @@ function logEvent(
   ).run(rfqId, type, e.bidId, e.message, e.reason ?? null, e.oldCloseAt ?? null, e.newCloseAt ?? null, now);
 }
 
-const money = (minor: number) => major(minor).toFixed(2);
+const amount = new Intl.NumberFormat('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = (minor: number) => amount.format(major(minor));

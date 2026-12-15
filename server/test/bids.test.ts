@@ -49,7 +49,7 @@ describe('POST /api/rfqs/:id/bids', () => {
     ]);
     expect(res.body.events.at(-1)).toMatchObject({
       type: 'BID_SUBMITTED',
-      message: 'Maersk quoted 1150.50, now L1',
+      message: 'Maersk quoted 1,150.50, now L1',
     });
   });
 
@@ -61,6 +61,7 @@ describe('POST /api/rfqs/:id/bids', () => {
 
     const same = await bid(t, id, 'maersk', 1000).expect(400);
     expect(same.body.error).toBe('Your new quote must be lower than your previous one');
+    expect(same.body.fields.freightCharges).toBe('Must total less than your last quote of 1,150.50');
 
     const lower = await bid(t, id, 'MAERSK', 900).expect(201);
     expect(lower.body.ranking).toHaveLength(1);
