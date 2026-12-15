@@ -129,13 +129,13 @@ function RankingTable({ ranking }: { ranking: RankedBid[] }) {
             <td>
               <span className={`rank${r.rank === 1 ? ' rank-l1' : ''}`}>{r.label}</span>
             </td>
-            <td className="strong">{r.carrierName}</td>
+            <td className="strong nowrap">{r.carrierName}</td>
             <td className="num">{fmtMoney(r.freightCharges)}</td>
             <td className="num">{fmtMoney(r.originCharges)}</td>
             <td className="num">{fmtMoney(r.destinationCharges)}</td>
             <td className="num strong">{fmtMoney(r.totalCharges)}</td>
             <td className="num">{r.transitDays} d</td>
-            <td>{fmtDate(r.quoteValidUntil)}</td>
+            <td className="nowrap">{fmtDate(r.quoteValidUntil)}</td>
             <td>
               {fmtTime(r.submittedAt)}
               {r.bidCount > 1 && <div className="muted small">{r.bidCount} bids</div>}
@@ -166,13 +166,13 @@ function AllBids({ bids }: { bids: Bid[] }) {
       <tbody>
         {bids.map((b) => (
           <tr key={b.id}>
-            <td>{b.carrierName}</td>
+            <td className="nowrap">{b.carrierName}</td>
             <td className="num">{fmtMoney(b.freightCharges)}</td>
             <td className="num">{fmtMoney(b.originCharges)}</td>
             <td className="num">{fmtMoney(b.destinationCharges)}</td>
             <td className="num strong">{fmtMoney(b.totalCharges)}</td>
             <td className="num">{b.transitDays} d</td>
-            <td>{fmtDate(b.quoteValidUntil)}</td>
+            <td className="nowrap">{fmtDate(b.quoteValidUntil)}</td>
             <td>{fmtTime(b.submittedAt)}</td>
           </tr>
         ))}

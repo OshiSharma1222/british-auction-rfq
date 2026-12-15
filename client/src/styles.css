@@ -204,7 +204,7 @@ h2 {
 
 .table th,
 .table td {
-  padding: 0.7rem 1rem;
+  padding: 0.65rem 0.75rem;
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid var(--line);
@@ -470,4 +470,8 @@ h2 {
   justify-content: space-between;
   gap: 1rem;
   padding-top: 0.25rem;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
